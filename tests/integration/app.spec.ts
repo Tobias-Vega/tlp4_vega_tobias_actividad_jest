@@ -16,6 +16,8 @@ describe('Todo API', () => {
     expect(res.status).toBe(201); // código HTTP correcto
     expect(res.body).toHaveProperty('id'); // devuelve un id
     expect(res.body.title).toBe('Probar API');
+
+    await request(app).delete(`/todos/${res.body.id}`);
   });
 
   // Flujo completo: crear → listar → toggle → borrar
@@ -48,4 +50,17 @@ describe('Todo API', () => {
     expect(res.status).toBe(400);
     expect(res.body).toHaveProperty('error');
   });
+
+  it("GET /todos/stats devuelve los totales", async () => {
+  await request(app).post("/todos").send({ title: "Aprender Nest" });
+  const b = await request(app).post("/todos").send({ title: "Aprender Docker" });
+  await request(app).post("/todos").send({ title: "Terminar la tarea de Jest" });
+
+  await request(app).patch(`/todos/${b.body.id}/toggle`);
+
+  const res = await request(app).get("/todos/stats");
+
+  expect(res.status).toBe(200);
+  expect(res.body).toEqual({ total: 3, completed: 1, pending: 2 });
+});
 });

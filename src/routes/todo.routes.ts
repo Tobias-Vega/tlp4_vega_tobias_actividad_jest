@@ -9,6 +9,10 @@ export function buildTodoRouter(service: TodoService): Router {
     res.json(service.list());
   });
 
+  router.get("/stats", (_req, res) => {
+    res.json(service.stats());
+  }) 
+
   router.post('/', (req, res) => {
     try {
       const { title } = req.body || {};

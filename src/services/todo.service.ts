@@ -1,6 +1,7 @@
 
 import { randomUUID } from 'crypto';
 import { Todo, TodoId } from '../domain/todo';
+import { Stats } from '../domain/todo';
 
 export class TodoService {
   private todos: Todo[] = [];
@@ -28,6 +29,22 @@ export class TodoService {
     if (!t) throw new Error('Todo not found');
     t.completed = !t.completed;
     return t;
+  }
+
+  stats(): Stats {
+
+    const total = this.todos.length;
+
+    const completed = this.todos.filter(todo => todo.completed === true).length;
+
+    const pending = this.todos.filter(todo => todo.completed === false).length;
+
+    return {
+      total,
+      completed,
+      pending
+    }
+
   }
 
   remove(id: TodoId): void {

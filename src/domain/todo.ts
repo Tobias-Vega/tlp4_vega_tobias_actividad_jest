@@ -7,3 +7,9 @@ export interface Todo {
   completed: boolean;
   createdAt: Date;
 }
+
+export interface Stats {
+  total: number;
+  completed: number;
+  pending: number;
+}
